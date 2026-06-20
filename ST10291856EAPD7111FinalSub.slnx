@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="../../../Downloads/files/.dockerignore" />
+    <File Path="../../../Downloads/files/.env" />
+    <File Path="../../../Downloads/files/docker-compose.yml" />
+    <File Path="../../../Downloads/files/Dockerfile" />
+    <File Path="../../../Downloads/files/mnt/user-data/outputs/ST10291856EAPD7111FinalSub/Dockerfile" />
+  </Folder>
+  <Project Path="../ST10291856EAPD7111API.Tests/ST10291856EAPD7111API.Tests.csproj" Id="a387828d-042b-4291-b820-d59465a41ffb" />
+  <Project Path="../ST10291856EAPD7111API/ST10291856EAPD7111API.csproj" Id="36e772c2-963d-4550-bc51-695825c03081" />
+  <Project Path="../ST10291856EAPD7111FinalSub.Tests/ST10291856EAPD7111FinalSub.Tests.csproj" Id="f490f5a3-35ce-4789-a827-892083000ed6" />
+  <Project Path="ST10291856EAPD7111FinalSub.csproj" />
+</Solution>

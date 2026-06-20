@@ -1,0 +1,204 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+<div class="container-fluid">
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="row mb-4">
+            <div class="col">
+                <h1 class="display-4">Global Logistics Management System</h1>
+                <p class="lead">Welcome back, @ViewBag.Username!</p>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-white bg-primary">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="card-title">Total Clients</h6>
+                                <h2 class="mb-0">@ViewBag.TotalClients</h2>
+                            </div>
+                            <i class="bi bi-people-fill fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-success">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="card-title">Active Contracts</h6>
+                                <h2 class="mb-0">@ViewBag.ActiveContracts</h2>
+                            </div>
+                            <i class="bi bi-file-earmark-check-fill fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-warning">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="card-title">Pending Requests</h6>
+                                <h2 class="mb-0">@ViewBag.PendingRequests</h2>
+                            </div>
+                            <i class="bi bi-clock-history fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-danger">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="card-title">Expired Contracts</h6>
+                                <h2 class="mb-0">@ViewBag.ExpiredContractsCount</h2>
+                            </div>
+                            <i class="bi bi-exclamation-triangle-fill fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header bg-warning">
+                        <h5 class="mb-0">⚠️ Contracts Expiring Soon</h5>
+                    </div>
+                    <div class="card-body">
+                        @if (((List<ST10291856EAPD7111FinalSub.Models.ApiDtos.ContractDto>)ViewBag.ExpiringContracts).Any())
+                        {
+                            <div class="list-group">
+                                @foreach (var contract in ViewBag.ExpiringContracts)
+                                {
+                                    <div class="list-group-item">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <strong>@contract.ContractReference</strong><br />
+                                                <small>Client: @contract.ClientName</small><br />
+                                                <small>Expires: @contract.EndDate.ToString("yyyy-MM-dd")</small>
+                                            </div>
+                                            <span class="badge bg-warning">@contract.DaysUntilExpiry days left</span>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-muted">No contracts expiring in the next 30 days.</p>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">📋 Recent Service Requests</h5>
+                    </div>
+                    <div class="card-body">
+                        @if (((List<ST10291856EAPD7111FinalSub.Models.ApiDtos.ServiceRequestDto>)ViewBag.RecentRequests).Any())
+                        {
+                            <div class="list-group">
+                                @foreach (var request in ViewBag.RecentRequests)
+                                {
+                                    <div class="list-group-item">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <strong>@request.RequestType</strong><br />
+                                                <small>Contract: @request.ContractReference</small><br />
+                                                <small>Cost: @request.Cost @request.Currency</small>
+                                            </div>
+                                            <span class="badge @(request.Status == "Pending" ? "bg-warning" : "bg-success")">
+                                                @request.Status
+                                            </span>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-muted">No recent service requests.</p>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Quick Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <a href="@Url.Action("Create", "Clients")" class="btn btn-primary me-2">
+                            <i class="bi bi-person-plus"></i> Add Client
+                        </a>
+                        <a href="@Url.Action("Create", "Contracts")" class="btn btn-success me-2">
+                            <i class="bi bi-file-earmark-plus"></i> Create Contract
+                        </a>
+                        <a href="@Url.Action("Create", "ServiceRequests")" class="btn btn-info me-2">
+                            <i class="bi bi-truck"></i> New Service Request
+                        </a>
+                        <a href="@Url.Action("ExpiredContracts", "Contracts")" class="btn btn-danger">
+                            <i class="bi bi-exclamation-triangle"></i> Compliance Report
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- ========== Anonymous User Welcome Page ========== -->
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-10 text-center">
+                <i class="bi bi-truck" style="font-size: 5rem; color: #0d6efd;"></i>
+                <h1 class="display-4 mt-3">Global Logistics Management</h1>
+                <p class="lead mt-4">
+                    The Global Logistics Management System (GLMS) helps you manage clients, contracts,
+                    service requests, and financial data from a single platform.
+                </p>
+                <div class="row mt-5 text-start">
+                    <div class="col-md-4">
+                        <div class="card border-primary h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-people-fill fs-1 text-primary"></i>
+                                <h5 class="card-title mt-2">Client Management</h5>
+                                <p class="card-text">Store and organise client information, track contact details, and view contract histories.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-success h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-file-earmark-text-fill fs-1 text-success"></i>
+                                <h5 class="card-title mt-2">Contract Tracking</h5>
+                                <p class="card-text">Create and monitor contracts, set service levels, and receive expiry reminders.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-info h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-truck fs-1 text-info"></i>
+                                <h5 class="card-title mt-2">Service Requests</h5>
+                                <p class="card-text">Raise and approve service requests, track costs, and ensure contract compliance.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
